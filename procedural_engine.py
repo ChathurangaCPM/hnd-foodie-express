@@ -4,13 +4,13 @@ Module: procedural_engine.py
 Description: Procedural implementation of the FoodieExpress order calculation logic.
              Implements standalone, pure mathematical functions that execute in sequence.
 
-Author: Junior Software Developer (QuickBite Solutions)
-Unit: Unit 1 - Programming (LO2, M2, D2)
+Author: QuickBite Solutions Engineering Team
+Project: FoodieExpress Order Management System
 """
 
-from typing import Dict, Tuple
+from typing import Dict
 
-# Business Constants (as defined in Assignment Spec)
+# Business Constants
 DELIVERY_RATE: float = 50.0                # Rs. 50 per km
 FREE_DELIVERY_THRESHOLD: float = 5000.0    # Free delivery on orders > Rs. 5,000
 MAX_DELIVERY_DISTANCE: float = 20.0        # Maximum serviceable delivery distance (20 km)
@@ -121,12 +121,7 @@ def get_full_breakdown(quantity: int, price: float, distance_km: float, order_ty
 
 if __name__ == "__main__":
     print("=== Procedural Engine Verification ===")
-    # Verified Assignment Case: 3 items @ Rs. 500, 4 km delivery, Premium discount
-    # Food: 3 * 500 = 1500
-    # Delivery: 4 * 50 = 200
-    # Discount: 1500 * 0.10 = 150
-    # Total: 1500 + 200 - 150 = Rs. 1550.00
     result = total_payable(3, 500.0, 4.0, "Premium")
-    print(f"Total payable: Rs. {result:.2f}")
+    print(f"Sample Total Payable (3 items @ Rs. 500, 4 km, Premium): Rs. {result:.2f}")
     assert result == 1550.00, f"Expected 1550.00, got {result}"
     print("Procedural verification successful!")

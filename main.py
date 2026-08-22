@@ -4,8 +4,8 @@ Module: main.py
 Description: Main entry point for the FoodieExpress Desktop Application.
              Initializes Tkinter window, attaches GUI controller, and starts event loop.
 
-Author: Junior Software Developer (QuickBite Solutions)
-Unit: Pearson BTEC HND Unit 1: Programming (LO3, P4)
+Author: QuickBite Solutions Engineering Team
+Project: FoodieExpress Order Management System
 """
 
 import sys

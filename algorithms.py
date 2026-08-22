@@ -1,15 +1,15 @@
 """
 FoodieExpress Order Management System
 Module: algorithms.py
-Description: Core algorithms implemented as part of Pearson BTEC HND Unit 1: Programming.
+Description: Core business and forecasting algorithms for FoodieExpress:
              - Algorithm 1: Order Growth Sequence (Fibonacci-type order trend prediction)
              - Algorithm 2: Bulk Order Cost Calculation (Iterative decreasing discount model)
 
-Author: Junior Software Developer (QuickBite Solutions)
-Unit: Unit 1 - Programming (LO1, LO3, P1, P4, D1)
+Author: QuickBite Solutions Engineering Team
+Project: FoodieExpress Order Management System
 """
 
-from typing import List, Union
+from typing import List
 
 
 def generate_order_growth(first_day: int, second_day: int, number_of_days: int) -> List[int]:
@@ -88,18 +88,16 @@ def calculate_bulk_cost(base_price: float, number_of_items: int) -> float:
 
 
 if __name__ == "__main__":
-    print("=== Algorithm Verification & Dry Run Outputs ===")
+    print("=== FoodieExpress Algorithm Verification & Outputs ===")
     
-    # Test Algorithm 1 with Assignment Sample: first_day=5, second_day=8, days=6
+    # Test Algorithm 1 (Sample: 5, 8, 6 days)
     sample_growth = generate_order_growth(5, 8, 6)
-    print(f"Algorithm 1 (5, 8, 6): {sample_growth}")
-    # Expected: [5, 8, 13, 21, 34, 55]
+    print(f"Order Growth Sequence (5, 8, 6): {sample_growth}")
     assert sample_growth == [5, 8, 13, 21, 34, 55], "Algorithm 1 failed assertion!"
     
-    # Test Algorithm 2 with Assignment Sample: base_price=100.0, items=4
+    # Test Algorithm 2 (Sample: Rs. 100.00, 4 items)
     sample_bulk = calculate_bulk_cost(100.0, 4)
-    print(f"Algorithm 2 (Rs. 100.00, 4 items): Rs. {sample_bulk:.2f}")
-    # Expected: Rs. 50.40 (100 * 0.9 * 0.8 * 0.7 = 50.40)
+    print(f"Bulk Order Cost (Rs. 100.00, 4 items): Rs. {sample_bulk:.2f}")
     assert sample_bulk == 50.40, "Algorithm 2 failed assertion!"
     
-    print("All algorithm tests passed successfully!")
+    print("All algorithm verifications passed successfully!")

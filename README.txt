@@ -1,7 +1,6 @@
 ================================================================================
 FOODIEEXPRESS ORDER MANAGEMENT SYSTEM
-Developed by QuickBite Solutions | Pearson BTEC HND in Computing
-Unit 1: Programming - Assignment 1
+Developed by QuickBite Solutions Engineering Team
 ================================================================================
 
 1. PROJECT OVERVIEW
@@ -12,10 +11,10 @@ food orders, compute accurate bill breakdowns (food costs, tiered discounts,
 mileage-based delivery fees, and free delivery promotions), execute demand 
 forecasting algorithms, and persist relational transactional records in SQLite.
 
-The software faithfully implements and demonstrates:
-- Procedural Programming Paradigm (procedural_engine.py)
-- Object-Oriented Programming Paradigm (models.py)
-- Event-Driven Programming Paradigm with Tkinter GUI (gui.py & main.py)
+The software implements:
+- Procedural Engine (procedural_engine.py)
+- Object-Oriented Domain Architecture (models.py)
+- Event-Driven Tkinter GUI (gui.py & main.py)
 - Algorithm 1: Order Growth Sequence Forecasting (O(n) = O(n-1) + O(n-2))
 - Algorithm 2: Bulk Order Cost with Decreasing Discount Multipliers
 - Normalized Relational Database (Customer, Orders, Delivery tables)
@@ -23,33 +22,35 @@ The software faithfully implements and demonstrates:
 --------------------------------------------------------------------------------
 2. PROJECT DIRECTORY STRUCTURE
 --------------------------------------------------------------------------------
-App/
+hnd-foodie-express/
 ├── main.py                 # Primary entry point to launch the Tkinter GUI
 ├── gui.py                  # Tkinter UI with POS Billing, Algorithm Lab, DB Explorer
-├── algorithms.py           # Implementation of Algorithm 1 & Algorithm 2 (LO3, P4, D1)
-├── procedural_engine.py    # Procedural paradigm implementation (Code 2)
-├── models.py               # OOP Domain hierarchy & encapsulation (Code 3)
-├── database.py             # SQLite relational database manager (Activity 3.2 & 4.1)
+├── algorithms.py           # Implementation of Algorithm 1 & Algorithm 2
+├── procedural_engine.py    # Procedural calculation functions
+├── models.py               # OOP Domain hierarchy & encapsulation
+├── database.py             # SQLite relational database manager
 ├── test_system.py          # Automated test suite (15 unit tests)
 ├── foodie_express.db       # Relational SQLite database (auto-created with seeds)
-└── README.txt              # Complete instructions and assessment mapping
+├── README.md               # GitHub repository markdown documentation
+├── README.txt              # Application execution reference
+└── .gitignore              # Git ignore file
 
 --------------------------------------------------------------------------------
-3. HOW TO RUN THE APPLICATION
+3. HOW TO DOWNLOAD AND RUN THE APPLICATION
 --------------------------------------------------------------------------------
 Prerequisites:
 - Python 3.8+ installed (Python 3.10 / 3.11 / 3.12 / 3.13 recommended)
-- Standard Python libraries used: tkinter, sqlite3, unittest, csv (built into Python)
+- Standard Python built-in libraries: tkinter, sqlite3, unittest, csv
 
-Step 1: Open Terminal / Command Prompt or open the folder in an IDE (VS Code / PyCharm).
-Step 2: Navigate to the project directory:
-        cd "/Volumes/CPM SSD55DD/HND/SEM01/Programming/App"
+Step 1: Clone the repository from GitHub:
+        git clone https://github.com/ChathurangaCPM/hnd-foodie-express.git
+        cd hnd-foodie-express
 
-Step 3: Run the application:
+Step 2: Run the application:
         python3 main.py
         (or 'python main.py' on Windows)
 
-Step 4: Run the automated unit test suite:
+Step 3: Run the automated unit test suite:
         python3 test_system.py
 
 --------------------------------------------------------------------------------
@@ -68,7 +69,7 @@ Tab 1: Order Billing & POS System
 - Save & Record Order directly into SQLite relational database.
 - Formal itemised receipt dialog with print-ready formatting.
 
-Tab 2: Algorithm Lab & Demand Forecasting (LO3 / P4 / D1)
+Tab 2: Demand Forecasting & Cost Algorithms
 - Algorithm 1 (Order Growth Sequence):
   * Generates order progression where On = O(n-1) + O(n-2).
   * Real-time step-by-step trace table.
@@ -86,13 +87,13 @@ Tab 3: Relational Database Explorer
 - Real-time KPI Analytics bar (Total Revenue, Orders, Avg Value, Total Discounts).
 - View receipt for any past order, delete orders with cascading, or export to CSV.
 
-Tab 4: System Architecture & Paradigms Guide
-- Full documentation on Procedural vs OOP vs Event-Driven paradigms.
+Tab 4: Architecture & Technical Documentation
+- Technical documentation on Procedural vs OOP vs Event-Driven paradigms.
 - Relational SQL Table schema definitions.
 - Debugging practices and IDE tools walkthrough.
 
 --------------------------------------------------------------------------------
-5. RELATIONAL DATABASE SCHEMA (Activity 3.2)
+5. RELATIONAL DATABASE SCHEMA
 --------------------------------------------------------------------------------
 1. Customer Table:
    CREATE TABLE Customer (
@@ -129,25 +130,6 @@ Tab 4: System Architecture & Paradigms Guide
        delivery_status TEXT DEFAULT 'Delivered',
        FOREIGN KEY (order_id) REFERENCES Orders(order_id) ON DELETE CASCADE
    );
-
---------------------------------------------------------------------------------
-6. BTEC HND CRITERIA MAPPING
---------------------------------------------------------------------------------
-LO1:
-• P1, P2, M1, D1: Algorithms defined in algorithms.py, dry runs evaluated, Big-O 
-  analysis documented and displayed in GUI Tab 2.
-
-LO2:
-• P3, M2, D2: Clear paradigm separation with procedural_engine.py (procedural),
-  models.py (object-oriented), and gui.py (event-driven), critically compared in Tab 4.
-
-LO3:
-• P4, M3, D3: Full implementation of algorithms in Python IDE with Tkinter GUI,
-  interactive canvas charts, and relational database persistence.
-
-LO4:
-• P5, P6, M4, D4: Defensive error handling, PEP 8 coding standards, 15 automated
-  unit tests in test_system.py.
 
 ================================================================================
 End of README.txt

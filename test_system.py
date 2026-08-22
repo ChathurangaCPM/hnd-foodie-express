@@ -4,26 +4,25 @@ Module: test_system.py
 Description: Automated unit test suite verifying all algorithms, paradigms,
              database transactions, and business logic calculations.
 
-Author: Junior Software Developer (QuickBite Solutions)
-Unit: Pearson BTEC HND Unit 1: Programming (LO3, LO4, Activity 4.1 & 4.2)
+Author: QuickBite Solutions Engineering Team
+Project: FoodieExpress Order Management System
 """
 
 import unittest
 import os
 import tempfile
-import sqlite3
 
 from algorithms import generate_order_growth, calculate_bulk_cost
 import procedural_engine as pe
-from models import Order, RegularOrder, PremiumOrder, VIPOrder, Customer, create_order
+from models import Order, RegularOrder, PremiumOrder, VIPOrder, create_order
 from database import DatabaseManager
 
 
 class TestFoodieExpressAlgorithms(unittest.TestCase):
-    """Tests for Algorithm 1 and Algorithm 2 from Assignment Activity 1."""
+    """Tests for Core Algorithm 1 and Algorithm 2."""
 
-    def test_algorithm_1_assignment_sample(self):
-        """Test Algorithm 1 with sample from doc: 5, 8, 6 days -> [5, 8, 13, 21, 34, 55]."""
+    def test_algorithm_1_growth_sequence(self):
+        """Test Algorithm 1 sample: 5, 8, 6 days -> [5, 8, 13, 21, 34, 55]."""
         result = generate_order_growth(5, 8, 6)
         self.assertEqual(result, [5, 8, 13, 21, 34, 55])
 
@@ -39,8 +38,8 @@ class TestFoodieExpressAlgorithms(unittest.TestCase):
         with self.assertRaises(ValueError):
             generate_order_growth(5, 5, 0)
 
-    def test_algorithm_2_assignment_sample(self):
-        """Test Algorithm 2 with sample from doc: Base=100.0, 4 items -> Rs. 50.40."""
+    def test_algorithm_2_bulk_cost(self):
+        """Test Algorithm 2 sample: Base=100.0, 4 items -> Rs. 50.40."""
         result = calculate_bulk_cost(100.0, 4)
         # 100 * 0.9 * 0.8 * 0.7 = 50.40
         self.assertEqual(result, 50.40)
@@ -58,9 +57,9 @@ class TestFoodieExpressAlgorithms(unittest.TestCase):
 
 
 class TestProceduralEngine(unittest.TestCase):
-    """Tests for Procedural Programming Paradigm (Code 2)."""
+    """Tests for Procedural Programming Engine."""
 
-    def test_assignment_sample_calculation(self):
+    def test_sample_order_calculation(self):
         """
         Verify: 3 items @ Rs. 500, 4 km distance, Premium tier (10% off)
         Food = 1500, Delivery = 200, Discount = 150, Total = 1550.00
@@ -90,7 +89,7 @@ class TestProceduralEngine(unittest.TestCase):
 
 
 class TestObjectOrientedModels(unittest.TestCase):
-    """Tests for Object-Oriented Paradigm (Code 3 & Class Hierarchy)."""
+    """Tests for Object-Oriented Domain Models."""
 
     def test_order_oop_encapsulation_and_calculations(self):
         order = Order("Nimal", "Premium", 3, 500.0, 4.0)
@@ -126,7 +125,7 @@ class TestObjectOrientedModels(unittest.TestCase):
 
 
 class TestRelationalDatabase(unittest.TestCase):
-    """Tests for SQLite Relational Database Management (Activity 3.2 & 4.1)."""
+    """Tests for SQLite Relational Database Management."""
 
     def setUp(self):
         self.temp_db = tempfile.NamedTemporaryFile(suffix=".db", delete=False)

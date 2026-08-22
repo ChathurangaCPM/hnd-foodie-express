@@ -1,14 +1,14 @@
 """
 FoodieExpress Order Management System
 Module: models.py
-Description: Object-Oriented implementation demonstrating the 4 Pillars of OOP:
+Description: Object-Oriented Domain Models for FoodieExpress:
              - Encapsulation: Bundling data and calculation methods inside classes.
              - Abstraction: Hiding internal pricing math behind total_payable().
              - Inheritance: Subclasses (RegularOrder, PremiumOrder, VIPOrder) extending Order.
              - Polymorphism: Overridden methods and uniform interface across order types.
 
-Author: Junior Software Developer (QuickBite Solutions)
-Unit: Unit 1 - Programming (LO2, M2, D2)
+Author: QuickBite Solutions Engineering Team
+Project: FoodieExpress Order Management System
 """
 
 from typing import Dict, Any, Optional
@@ -227,15 +227,11 @@ def create_order(customer: str, order_type: str, quantity: int, price: float, di
 
 if __name__ == "__main__":
     print("=== Object-Oriented Model Verification ===")
-    
-    # Test case from Assignment Document (Code 3)
-    # Order("Nimal", "Premium", 3, 500, 4) -> Expected Total: Rs. 1550.00
-    test_order = Order("Nimal", "Premium", 3, 500, 4)
+    test_order = create_order("Nimal", "Premium", 3, 500.0, 4.0)
     print(f"Customer: {test_order.customer}")
     print(f"Food Cost: Rs. {test_order.food_cost():.2f}")
     print(f"Delivery Fee: Rs. {test_order.delivery_fee():.2f}")
     print(f"Discount: Rs. {test_order.discount():.2f}")
     print(f"Total Payable: Rs. {test_order.total_payable():.2f}")
-    
     assert test_order.total_payable() == 1550.00, f"OOP calculation mismatch: {test_order.total_payable()}"
     print("OOP Order verification passed successfully!")

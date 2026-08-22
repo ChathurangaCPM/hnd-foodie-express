@@ -7,13 +7,13 @@ Description: Relational SQLite database management supporting the FoodieExpress 
              2. Orders (records order transactions, prices, discounts, totals)
              3. Delivery (tracks delivery mileage, fees, status, and free delivery flags)
 
-Author: Junior Software Developer (QuickBite Solutions)
-Unit: Unit 1 - Programming (LO3, LO4, Activity 3.2 & 4.1)
+Author: QuickBite Solutions Engineering Team
+Project: FoodieExpress Order Management System
 """
 
 import sqlite3
 import os
-from typing import List, Dict, Any, Optional, Tuple
+from typing import List, Dict, Any, Optional
 from datetime import datetime
 
 
@@ -284,16 +284,12 @@ class DatabaseManager:
 
     def seed_sample_data(self) -> None:
         """
-        Pre-populates sample test records to demonstrate relational features and assignment samples.
+        Pre-populates sample test records to demonstrate relational features.
         """
         sample_orders = [
-            # Assignment Document verified sample: Nimal, Premium, 3 items @ Rs. 500, 4 km -> Rs. 1550.00
             ("Nimal Perera", "Premium", 3, 500.0, 4.0, "0771234567", "nimal@example.com"),
-            # Free delivery qualifying case (> Rs. 5000 food total): VIP, 6 items @ Rs. 1000, 12 km
             ("Kasun Fernando", "VIP", 6, 1000.0, 12.0, "0719876543", "kasun@example.com"),
-            # Regular customer: 2 items @ Rs. 450, 5 km
             ("Amara Silva", "Regular", 2, 450.0, 5.0, "0765551234", "amara@example.com"),
-            # Bulk catering: 10 items @ Rs. 600, 8 km, VIP tier
             ("Dilshan Jayawardena", "VIP", 10, 600.0, 8.0, "0784443210", "dilshan@example.com")
         ]
         

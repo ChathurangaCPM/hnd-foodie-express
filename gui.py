@@ -5,8 +5,8 @@ Description: Event-Driven Graphical User Interface built with Python Tkinter.
              Implements responsive user interactions, live input validation,
              relational database integration, algorithm visualization, and itemised receipt printing.
 
-Author: Junior Software Developer (QuickBite Solutions)
-Unit: Unit 1 - Programming (LO2, LO3, LO4, P4, M3, D3, P5, P6)
+Author: QuickBite Solutions Engineering Team
+Project: FoodieExpress Order Management System
 """
 
 import tkinter as tk
@@ -197,7 +197,7 @@ class FoodieExpressGUI:
         )
         subtitle_label.pack(side=tk.LEFT, padx=(8, 0), pady=(4, 0))
 
-        # Status badge - as requested: "Database connected"
+        # Status badge
         badge_frame = tk.Frame(header_frame, bg="#334155", padx=14, pady=6)
         badge_frame.pack(side=tk.RIGHT)
         self.badge_lbl = tk.Label(
@@ -221,7 +221,7 @@ class FoodieExpressGUI:
 
         # Tab 2: Algorithms & Demand Forecasting
         self.tab_algorithms = tk.Frame(self.notebook, bg=BG_LIGHT)
-        self.notebook.add(self.tab_algorithms, text="  Algorithms & Forecasting (LO3)  ")
+        self.notebook.add(self.tab_algorithms, text="  Demand Forecasting & Cost Algorithms  ")
         self.build_algorithms_tab()
 
         # Tab 3: Relational Database & Records Explorer
@@ -229,9 +229,9 @@ class FoodieExpressGUI:
         self.notebook.add(self.tab_database, text="  Relational Database Explorer  ")
         self.build_database_tab()
 
-        # Tab 4: System Architecture & Coding Standards
+        # Tab 4: System Architecture & Documentation
         self.tab_docs = tk.Frame(self.notebook, bg=BG_LIGHT)
-        self.notebook.add(self.tab_docs, text="  Architecture & Paradigms  ")
+        self.notebook.add(self.tab_docs, text="  Architecture & Documentation  ")
         self.build_docs_tab()
 
     # =========================================================================
@@ -320,7 +320,7 @@ class FoodieExpressGUI:
         )
         tk.Label(notice_frame, text=notice_text, font=("Helvetica", 9), justify=tk.LEFT, bg="#F1F5F9", fg="#334155").pack(anchor="w")
 
-        # Action Buttons (Using ModernButton for crystal-clear visible text across all operating systems)
+        # Action Buttons
         btn_frame = tk.Frame(left_card, bg=CARD_BG)
         btn_frame.pack(fill=tk.X, pady=(15, 0))
 
@@ -695,7 +695,7 @@ class FoodieExpressGUI:
         btn_close.pack(pady=(0, 15))
 
     # =========================================================================
-    # TAB 2: ALGORITHM LAB & FORECASTING (LO3 / P4 / D1)
+    # TAB 2: ALGORITHM LAB & FORECASTING
     # =========================================================================
     def build_algorithms_tab(self) -> None:
         """Builds interactive simulator for Algorithm 1 and Algorithm 2."""
@@ -752,7 +752,7 @@ class FoodieExpressGUI:
 
         btn_a1_sample = ModernButton(
             a1_btn_box,
-            text="Load Doc Sample (5, 8, 6)",
+            text="Load Sample (5, 8, 6)",
             bg=BTN_NEUTRAL_BG,
             fg=TEXT_DARK,
             hover_bg=BTN_NEUTRAL_HOVER,
@@ -763,7 +763,7 @@ class FoodieExpressGUI:
         btn_a1_sample.pack(side=tk.LEFT)
 
         # Alg 1 Step-by-Step Table
-        tk.Label(left_sub, text="Dry-Run Step Execution Trace:", font=("Helvetica", 10, "bold"), fg=TEXT_DARK, bg=CARD_BG).pack(anchor="w", pady=(8, 2))
+        tk.Label(left_sub, text="Step Execution Trace:", font=("Helvetica", 10, "bold"), fg=TEXT_DARK, bg=CARD_BG).pack(anchor="w", pady=(8, 2))
         
         self.tree_alg1 = ttk.Treeview(left_sub, columns=("day", "calc", "term", "seq"), show="headings", height=6)
         self.tree_alg1.heading("day", text="Day")
@@ -820,7 +820,7 @@ class FoodieExpressGUI:
 
         btn_a2_sample = ModernButton(
             a2_btn_box,
-            text="Load Doc Sample (Rs.100, 4)",
+            text="Load Sample (Rs.100, 4)",
             bg=BTN_NEUTRAL_BG,
             fg=TEXT_DARK,
             hover_bg=BTN_NEUTRAL_HOVER,
@@ -1231,10 +1231,10 @@ class FoodieExpressGUI:
             messagebox.showerror("Export Failed", f"An error occurred during export:\n{str(e)}")
 
     # =========================================================================
-    # TAB 4: ARCHITECTURE, PARADIGMS & ACADEMIC DOCUMENTATION
+    # TAB 4: ARCHITECTURE & TECHNICAL DOCUMENTATION
     # =========================================================================
     def build_docs_tab(self) -> None:
-        """Presents built-in academic documentation for LO1 - LO4 assessment criteria."""
+        """Presents technical documentation and architecture reference."""
         container = tk.Frame(self.tab_docs, bg=BG_LIGHT)
         container.pack(fill=tk.BOTH, expand=True, padx=15, pady=15)
 
@@ -1250,12 +1250,12 @@ class FoodieExpressGUI:
 
         docs_content = """================================================================================
 FOODIEEXPRESS ORDER MANAGEMENT SYSTEM - TECHNICAL DOCUMENTATION
-Developed for QuickBite Solutions | Pearson BTEC HND Unit 1: Programming
+Developed by QuickBite Solutions Engineering Team
 ================================================================================
 
-1. SYSTEM ARCHITECTURE & PARADIGM COMPARISON (LO2, M2, D2)
+1. SYSTEM ARCHITECTURE & PARADIGM COMPARISON
 --------------------------------------------------------------------------------
-This software seamlessly integrates all three primary programming paradigms:
+FoodieExpress integrates three complementary programming paradigms:
 
 A. PROCEDURAL PARADIGM (procedural_engine.py):
    • Characterised by top-down sequential execution of standalone pure functions.
@@ -1274,10 +1274,10 @@ C. EVENT-DRIVEN PARADIGM (gui.py):
    • Driven by an asynchronous Event Loop (Tkinter mainloop()).
    • Decouples GUI layout from business logic; callbacks (on_calculate, on_place_order)
      trigger only when user actions (button clicks, key presses, slider events) occur.
-   • Best Suited For: Modern interactive user interfaces.
+   • Best Suited For: Modern interactive desktop user interfaces.
 
 --------------------------------------------------------------------------------
-2. RELATIONAL DATABASE ARCHITECTURE (LO3, Activity 3.2)
+2. RELATIONAL DATABASE ARCHITECTURE (database.py)
 --------------------------------------------------------------------------------
 The relational SQLite backend (foodie_express.db) consists of 3 normalized tables:
 
@@ -1318,7 +1318,7 @@ The relational SQLite backend (foodie_express.db) consists of 3 normalized table
   );
 
 --------------------------------------------------------------------------------
-3. ALGORITHM ANALYSIS & COMPLEXITY (LO1, LO3, D1)
+3. ALGORITHM SPECIFICATIONS & COMPLEXITY (algorithms.py)
 --------------------------------------------------------------------------------
 • ALGORITHM 1: Order Growth Sequence Generator
   - Recurrence: O(n) = O(n-1) + O(n-2)
@@ -1333,7 +1333,7 @@ The relational SQLite backend (foodie_express.db) consists of 3 normalized table
   - Sample Output (Rs. 100.00, 4 items): Rs. 50.40
 
 --------------------------------------------------------------------------------
-4. CODING STANDARDS & DEBUGGING PRACTICES (LO4, P5, P6, M4, D4)
+4. ENGINEERING STANDARDS & DEBUGGING PRACTICES
 --------------------------------------------------------------------------------
 • PEP 8 Naming Conventions: snake_case for functions/variables, PascalCase for classes,
   UPPER_SNAKE_CASE for constants.
