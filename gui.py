@@ -210,7 +210,7 @@ class FoodieExpressGUI:
         self.badge_lbl.pack()
 
     def create_notebook_tabs(self) -> None:
-        """Creates the 4 main functional tabs."""
+        """Creates the main functional tabs."""
         self.notebook = ttk.Notebook(self.root)
         self.notebook.pack(fill=tk.BOTH, expand=True, padx=15, pady=(10, 5))
 
@@ -219,20 +219,20 @@ class FoodieExpressGUI:
         self.notebook.add(self.tab_order, text="  Order Billing & POS  ")
         self.build_order_tab()
 
-        # Tab 2: Algorithms & Demand Forecasting
-        self.tab_algorithms = tk.Frame(self.notebook, bg=BG_LIGHT)
-        self.notebook.add(self.tab_algorithms, text="  Demand Forecasting & Cost Algorithms  ")
-        self.build_algorithms_tab()
+        # Tab 2: Algorithms & Demand Forecasting (Temporarily hidden)
+        # self.tab_algorithms = tk.Frame(self.notebook, bg=BG_LIGHT)
+        # self.notebook.add(self.tab_algorithms, text="  Demand Forecasting & Cost Algorithms  ")
+        # self.build_algorithms_tab()
 
         # Tab 3: Relational Database & Records Explorer
         self.tab_database = tk.Frame(self.notebook, bg=BG_LIGHT)
         self.notebook.add(self.tab_database, text="  Relational Database Explorer  ")
         self.build_database_tab()
 
-        # Tab 4: System Architecture & Documentation
-        self.tab_docs = tk.Frame(self.notebook, bg=BG_LIGHT)
-        self.notebook.add(self.tab_docs, text="  Architecture & Documentation  ")
-        self.build_docs_tab()
+        # Tab 4: System Architecture & Documentation (Temporarily hidden)
+        # self.tab_docs = tk.Frame(self.notebook, bg=BG_LIGHT)
+        # self.notebook.add(self.tab_docs, text="  Architecture & Documentation  ")
+        # self.build_docs_tab()
 
     # =========================================================================
     # TAB 1: ORDER BILLING & POS SYSTEM
@@ -360,9 +360,51 @@ class FoodieExpressGUI:
 
         tk.Label(right_card, text="Itemised Cost Breakdown", font=("Helvetica", 14, "bold"), fg=PRIMARY_COLOR, bg=CARD_BG).pack(anchor="w", pady=(0, 10))
 
-        # Free Delivery Announcement Banner (Hidden by default)
+        # Placeholder Box (Displayed before calculation is triggered)
+        self.breakdown_placeholder = tk.Frame(right_card, bg="#F8FAFC", relief=tk.SOLID, bd=1, padx=20, pady=25)
+        self.breakdown_placeholder.pack(fill=tk.BOTH, expand=True, pady=(10, 0))
+
+        tk.Label(
+            self.breakdown_placeholder,
+            text="🧾",
+            font=("Helvetica", 38),
+            bg="#F8FAFC",
+            fg=TEXT_MUTED
+        ).pack(pady=(25, 10))
+
+        tk.Label(
+            self.breakdown_placeholder,
+            text="Awaiting Order Calculation",
+            font=("Helvetica", 13, "bold"),
+            fg=TEXT_DARK,
+            bg="#F8FAFC"
+        ).pack(pady=(0, 6))
+
+        tk.Label(
+            self.breakdown_placeholder,
+            text="Enter customer details and order specifications on the left,\nthen click the 'Calculate Total' button to compute\nand display the itemised cost breakdown.",
+            font=("Helvetica", 9),
+            fg=TEXT_MUTED,
+            bg="#F8FAFC",
+            justify=tk.CENTER
+        ).pack(pady=(0, 15))
+
+        badge_box = tk.Frame(self.breakdown_placeholder, bg="#EEF2FF", padx=12, pady=5, relief=tk.FLAT)
+        badge_box.pack()
+        tk.Label(
+            badge_box,
+            text="⏳ Status: Pending 'Calculate Total' Action",
+            font=("Helvetica", 8, "bold"),
+            fg=ACCENT_COLOR,
+            bg="#EEF2FF"
+        ).pack()
+
+        # Breakdown Container (Hidden by default until 'Calculate Total' is clicked)
+        self.breakdown_container = tk.Frame(right_card, bg=CARD_BG)
+
+        # Free Delivery Announcement Banner (Inside breakdown_container)
         self.banner_free_delivery = tk.Label(
-            right_card,
+            self.breakdown_container,
             text="FREE DELIVERY APPLIED (Food Total > Rs. 5,000)!",
             font=("Helvetica", 10, "bold"),
             bg="#DCFCE7",
@@ -375,32 +417,32 @@ class FoodieExpressGUI:
         self.banner_free_delivery.pack_forget()
 
         # Breakdown Cards Frame
-        breakdown_box = tk.Frame(right_card, bg=CARD_BG)
-        breakdown_box.pack(fill=tk.BOTH, expand=True)
+        self.breakdown_box = tk.Frame(self.breakdown_container, bg=CARD_BG)
+        self.breakdown_box.pack(fill=tk.BOTH, expand=True)
 
         # Metric 1: Food Subtotal
-        self.card_food = self.create_metric_row(breakdown_box, "Food Subtotal:", "Rs. 1,500.00", "3 items × Rs. 500.00")
+        self.card_food = self.create_metric_row(self.breakdown_box, "Food Subtotal:", "Rs. 0.00", "0 items × Rs. 0.00")
         
         # Metric 2: Delivery Fee
-        self.card_delivery = self.create_metric_row(breakdown_box, "Delivery Fee:", "Rs. 200.00", "4.0 km @ Rs. 50/km")
+        self.card_delivery = self.create_metric_row(self.breakdown_box, "Delivery Fee:", "Rs. 0.00", "0.0 km @ Rs. 50/km")
         
         # Metric 3: Discount
-        self.card_discount = self.create_metric_row(breakdown_box, "Discount Applied:", "- Rs. 150.00", "Premium Tier (10%)", val_color=SUCCESS_COLOR)
+        self.card_discount = self.create_metric_row(self.breakdown_box, "Discount Applied:", "- Rs. 0.00", "Regular Tier (0%)", val_color=SUCCESS_COLOR)
 
         # Divider
-        ttk.Separator(breakdown_box, orient=tk.HORIZONTAL).pack(fill=tk.X, pady=12)
+        ttk.Separator(self.breakdown_box, orient=tk.HORIZONTAL).pack(fill=tk.X, pady=12)
 
         # Metric 4: Total Payable (Prominent)
-        total_frame = tk.Frame(breakdown_box, bg="#EEF2FF", padx=15, pady=12, relief=tk.SOLID, bd=1)
+        total_frame = tk.Frame(self.breakdown_box, bg="#EEF2FF", padx=15, pady=12, relief=tk.SOLID, bd=1)
         total_frame.pack(fill=tk.X, pady=(0, 15))
 
         tk.Label(total_frame, text="TOTAL PAYABLE AMOUNT", font=("Helvetica", 11, "bold"), fg=ACCENT_COLOR, bg="#EEF2FF").pack(anchor="w")
-        self.lbl_grand_total = tk.Label(total_frame, text="Rs. 1,550.00", font=("Helvetica", 22, "bold"), fg=PRIMARY_COLOR, bg="#EEF2FF")
+        self.lbl_grand_total = tk.Label(total_frame, text="Rs. 0.00", font=("Helvetica", 22, "bold"), fg=PRIMARY_COLOR, bg="#EEF2FF")
         self.lbl_grand_total.pack(anchor="e")
 
         # Validation status message
         self.lbl_validation_msg = tk.Label(
-            right_card,
+            self.breakdown_container,
             text="All input parameters are valid within allowable operational limits.",
             font=("Helvetica", 9),
             fg=SUCCESS_COLOR,
@@ -411,18 +453,18 @@ class FoodieExpressGUI:
         self.lbl_validation_msg.pack(anchor="w", pady=(0, 10))
 
         # Receipt Action Button
-        btn_receipt = ModernButton(
-            right_card,
+        self.btn_receipt = ModernButton(
+            self.breakdown_container,
             text="View Itemised Customer Receipt",
             bg=SECONDARY_COLOR,
             fg="#FFFFFF",
             hover_bg=SECONDARY_HOVER,
             command=self.show_receipt_dialog
         )
-        btn_receipt.pack(fill=tk.X)
+        self.btn_receipt.pack(fill=tk.X)
 
-        # Initial live calculation
-        self.on_calculate(live=True)
+        # Track calculated state
+        self.is_calculated = False
 
     def create_metric_row(self, parent: tk.Widget, title: str, default_val: str, subtitle: str, val_color: str = PRIMARY_COLOR) -> Dict[str, tk.Label]:
         """Helper to create a neat financial metric row."""
@@ -524,7 +566,12 @@ class FoodieExpressGUI:
     def on_calculate(self, live: bool = False) -> Optional[Order]:
         """
         Event handler for order calculation (combines OOP Order model with Procedural engine).
+        Calculates and reveals the cost breakdown when triggered.
         """
+        if live and not getattr(self, "is_calculated", False):
+            # Suppress calculation and keep breakdown hidden on live input changes before button click
+            return None
+
         parsed = self.validate_inputs()
         if not parsed:
             if not live:
@@ -549,10 +596,16 @@ class FoodieExpressGUI:
         self.card_food["value"].config(text=f"Rs. {food_tot:,.2f}")
         self.card_food["subtitle"].config(text=f"{parsed['quantity']} item(s) × Rs. {parsed['price']:,.2f}")
 
+        # Reveal breakdown view and hide placeholder
+        self.is_calculated = True
+        if hasattr(self, "breakdown_placeholder") and hasattr(self, "breakdown_container"):
+            self.breakdown_placeholder.pack_forget()
+            self.breakdown_container.pack(fill=tk.BOTH, expand=True)
+
         if order_obj.is_free_delivery():
             self.card_delivery["value"].config(text="FREE (Rs. 0.00)", fg=SUCCESS_COLOR)
             self.card_delivery["subtitle"].config(text=f"{parsed['distance_km']:.1f} km (Exempt > Rs. 5,000)")
-            self.banner_free_delivery.pack(fill=tk.X, pady=(0, 10))
+            self.banner_free_delivery.pack(fill=tk.X, pady=(0, 10), before=self.breakdown_box)
         else:
             self.card_delivery["value"].config(text=f"Rs. {del_fee:,.2f}", fg=PRIMARY_COLOR)
             self.card_delivery["subtitle"].config(text=f"{parsed['distance_km']:.1f} km @ Rs. 50.00/km")
@@ -589,6 +642,7 @@ class FoodieExpressGUI:
                 phone=self.current_customer_phone
             )
             order_obj.order_id = order_id
+            
 
             messagebox.showinfo(
                 "Order Placed Successfully",
@@ -608,7 +662,7 @@ class FoodieExpressGUI:
             messagebox.showerror("Database Error", f"Failed to save order to database:\n{str(e)}")
 
     def reset_order_form(self) -> None:
-        """Resets the input form back to defaults."""
+        """Resets the input form back to defaults and hides the cost breakdown view."""
         self.ent_cust_name.delete(0, tk.END)
         self.ent_cust_name.insert(0, "")
         self.ent_cust_phone.delete(0, tk.END)
@@ -621,7 +675,11 @@ class FoodieExpressGUI:
         self.ent_distance.insert(0, "4.0")
         self.slider_distance.set(4.0)
         self.banner_free_delivery.pack_forget()
-        self.on_calculate(live=True)
+        self.is_calculated = False
+        self.current_calculated_order = None
+        if hasattr(self, "breakdown_container") and hasattr(self, "breakdown_placeholder"):
+            self.breakdown_container.pack_forget()
+            self.breakdown_placeholder.pack(fill=tk.BOTH, expand=True, pady=(10, 0))
 
     def show_receipt_dialog(self, specific_order: Optional[Order] = None) -> None:
         """Opens a receipt preview modal dialog."""
@@ -1248,100 +1306,7 @@ class FoodieExpressGUI:
         txt.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         scroll.pack(side=tk.RIGHT, fill=tk.Y)
 
-        docs_content = """================================================================================
-FOODIEEXPRESS ORDER MANAGEMENT SYSTEM - TECHNICAL DOCUMENTATION
-Developed by QuickBite Solutions Engineering Team
-================================================================================
-
-1. SYSTEM ARCHITECTURE & PARADIGM COMPARISON
---------------------------------------------------------------------------------
-FoodieExpress integrates three complementary programming paradigms:
-
-A. PROCEDURAL PARADIGM (procedural_engine.py):
-   • Characterised by top-down sequential execution of standalone pure functions.
-   • Functions: food_cost(), delivery_fee(), discount(), total_payable().
-   • Best Suited For: Linear, mathematical algorithms and straightforward calculations.
-
-B. OBJECT-ORIENTED PARADIGM (models.py):
-   • Built upon the 4 OOP Pillars:
-     1. Encapsulation: Bundles order attributes (_quantity, _price) with methods.
-     2. Abstraction: Hides intricate pricing rules behind the total_payable() API.
-     3. Inheritance: RegularOrder, PremiumOrder, VIPOrder extend the Order base class.
-     4. Polymorphism: Shared total_payable() interface with specialized tier behaviors.
-   • Best Suited For: Scalable enterprise domain modeling, maintainability, and code reuse.
-
-C. EVENT-DRIVEN PARADIGM (gui.py):
-   • Driven by an asynchronous Event Loop (Tkinter mainloop()).
-   • Decouples GUI layout from business logic; callbacks (on_calculate, on_place_order)
-     trigger only when user actions (button clicks, key presses, slider events) occur.
-   • Best Suited For: Modern interactive desktop user interfaces.
-
---------------------------------------------------------------------------------
-2. RELATIONAL DATABASE ARCHITECTURE (database.py)
---------------------------------------------------------------------------------
-The relational SQLite backend (foodie_express.db) consists of 3 normalized tables:
-
-• CUSTOMER TABLE: Stores customer profile, contact details, and tier status.
-  CREATE TABLE Customer (
-      customer_id INTEGER PRIMARY KEY AUTOINCREMENT,
-      name TEXT NOT NULL,
-      phone TEXT,
-      email TEXT,
-      customer_type TEXT DEFAULT 'Regular',
-      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-  );
-
-• ORDERS TABLE: Stores transactional order data linked via foreign key to Customer.
-  CREATE TABLE Orders (
-      order_id INTEGER PRIMARY KEY AUTOINCREMENT,
-      customer_id INTEGER NOT NULL,
-      order_type TEXT NOT NULL,
-      quantity INTEGER NOT NULL,
-      price_per_item REAL NOT NULL,
-      food_total REAL NOT NULL,
-      discount_amount REAL NOT NULL,
-      delivery_fee REAL NOT NULL,
-      total_payable REAL NOT NULL,
-      order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-      FOREIGN KEY (customer_id) REFERENCES Customer(customer_id) ON DELETE CASCADE
-  );
-
-• DELIVERY TABLE: Manages delivery distance, status, and fee exemptions per order.
-  CREATE TABLE Delivery (
-      delivery_id INTEGER PRIMARY KEY AUTOINCREMENT,
-      order_id INTEGER NOT NULL UNIQUE,
-      distance_km REAL NOT NULL,
-      delivery_charge REAL NOT NULL,
-      is_free_delivery INTEGER NOT NULL,
-      delivery_status TEXT DEFAULT 'Delivered',
-      FOREIGN KEY (order_id) REFERENCES Orders(order_id) ON DELETE CASCADE
-  );
-
---------------------------------------------------------------------------------
-3. ALGORITHM SPECIFICATIONS & COMPLEXITY (algorithms.py)
---------------------------------------------------------------------------------
-• ALGORITHM 1: Order Growth Sequence Generator
-  - Recurrence: O(n) = O(n-1) + O(n-2)
-  - Time Complexity: O(n) linear time via single iterative pass.
-  - Space Complexity: O(n) sequence list.
-  - Sample Output (5, 8, 6): [5, 8, 13, 21, 34, 55]
-
-• ALGORITHM 2: Bulk Order Total Cost Calculator
-  - Multiplies base price by progressively decreasing discount factors (0.9, 0.8, 0.7...)
-  - Time Complexity: O(n) where n = number of bulk items.
-  - Space Complexity: O(1) constant memory.
-  - Sample Output (Rs. 100.00, 4 items): Rs. 50.40
-
---------------------------------------------------------------------------------
-4. ENGINEERING STANDARDS & DEBUGGING PRACTICES
---------------------------------------------------------------------------------
-• PEP 8 Naming Conventions: snake_case for functions/variables, PascalCase for classes,
-  UPPER_SNAKE_CASE for constants.
-• Strict 4-space indentation for clean hierarchy and block structure.
-• Defensive input validation and graceful try-except exception handling.
-• Modular Separation of Concerns (SoC) across algorithms, models, database, and GUI.
-================================================================================
-"""
+        docs_content = ""
         txt.insert(tk.END, docs_content)
         txt.configure(state="disabled")
 
@@ -1370,3 +1335,4 @@ The relational SQLite backend (foodie_express.db) consists of 3 normalized table
             bg="#E2E8F0"
         )
         version_lbl.pack(side=tk.RIGHT)
+

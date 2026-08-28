@@ -76,15 +76,22 @@ def calculate_bulk_cost(base_price: float, number_of_items: int) -> float:
         raise ValueError("Base price must be greater than zero.")
     if number_of_items < 1:
         raise ValueError("Number of items must be at least 1.")
+
+   
         
     total_cost = float(base_price)
     discount_factor = 0.9
+
+    
     
     for item in range(2, number_of_items + 1):
         total_cost *= discount_factor
         discount_factor = max(0.1, discount_factor - 0.1)  # Safeguard discount floor
         
     return round(total_cost, 2)
+
+    
+
 
 
 if __name__ == "__main__":
