@@ -256,32 +256,30 @@ class FoodieExpressGUI:
         tk.Label(form_grid, text="Customer Name *:", font=("Helvetica", 10, "bold"), bg=CARD_BG, fg=TEXT_DARK).grid(row=0, column=0, sticky="w", pady=6)
         self.ent_cust_name = ttk.Entry(form_grid, font=("Helvetica", 10), width=28)
         self.ent_cust_name.grid(row=0, column=1, sticky="w", pady=6, padx=(10, 0))
-        self.ent_cust_name.insert(0, "Nimal Perera")
 
         # Contact Phone
         tk.Label(form_grid, text="Contact Phone:", font=("Helvetica", 10), bg=CARD_BG, fg=TEXT_MUTED).grid(row=1, column=0, sticky="w", pady=6)
         self.ent_cust_phone = ttk.Entry(form_grid, font=("Helvetica", 10), width=28)
         self.ent_cust_phone.grid(row=1, column=1, sticky="w", pady=6, padx=(10, 0))
-        self.ent_cust_phone.insert(0, "077-1234567")
 
         # Order Type / Membership Tier
         tk.Label(form_grid, text="Customer Tier *:", font=("Helvetica", 10, "bold"), bg=CARD_BG, fg=TEXT_DARK).grid(row=2, column=0, sticky="w", pady=6)
         self.cmb_order_type = ttk.Combobox(form_grid, values=["Regular (0% Off)", "Premium (10% Off)", "VIP (20% Off)"], state="readonly", width=26)
-        self.cmb_order_type.current(1)  # Default: Premium
+        self.cmb_order_type.current(0)  # Default: Regular
         self.cmb_order_type.grid(row=2, column=1, sticky="w", pady=6, padx=(10, 0))
         self.cmb_order_type.bind("<<ComboboxSelected>>", lambda e: self.on_calculate(live=True))
 
         # Menu Preset Selector
         tk.Label(form_grid, text="Menu Item Preset:", font=("Helvetica", 10), bg=CARD_BG, fg=TEXT_MUTED).grid(row=3, column=0, sticky="w", pady=6)
         self.cmb_menu = ttk.Combobox(form_grid, values=list(self.menu_presets.keys()), state="readonly", width=26)
-        self.cmb_menu.current(2)  # Double Cheese Burger Meal
+        self.cmb_menu.current(0)  # Default: Select from Menu...
         self.cmb_menu.grid(row=3, column=1, sticky="w", pady=6, padx=(10, 0))
         self.cmb_menu.bind("<<ComboboxSelected>>", self.on_menu_item_selected)
 
         # Quantity
         tk.Label(form_grid, text="Quantity (Items) *:", font=("Helvetica", 10, "bold"), bg=CARD_BG, fg=TEXT_DARK).grid(row=4, column=0, sticky="w", pady=6)
         self.spn_qty = ttk.Spinbox(form_grid, from_=1, to=100, width=26, font=("Helvetica", 10))
-        self.spn_qty.set(3)
+        self.spn_qty.delete(0, tk.END)
         self.spn_qty.grid(row=4, column=1, sticky="w", pady=6, padx=(10, 0))
         self.spn_qty.bind("<KeyRelease>", lambda e: self.on_calculate(live=True))
         self.spn_qty.bind("<ButtonRelease-1>", lambda e: self.on_calculate(live=True))
@@ -290,7 +288,6 @@ class FoodieExpressGUI:
         tk.Label(form_grid, text="Price per Item (Rs.) *:", font=("Helvetica", 10, "bold"), bg=CARD_BG, fg=TEXT_DARK).grid(row=5, column=0, sticky="w", pady=6)
         self.ent_price = ttk.Entry(form_grid, font=("Helvetica", 10), width=28)
         self.ent_price.grid(row=5, column=1, sticky="w", pady=6, padx=(10, 0))
-        self.ent_price.insert(0, "500.00")
         self.ent_price.bind("<KeyRelease>", lambda e: self.on_calculate(live=True))
 
         # Delivery Distance
@@ -298,15 +295,15 @@ class FoodieExpressGUI:
         dist_frame = tk.Frame(form_grid, bg=CARD_BG)
         dist_frame.grid(row=6, column=1, sticky="w", pady=6, padx=(10, 0))
 
+        self.slider_distance = ttk.Scale(dist_frame, from_=0.0, to=20.0, orient=tk.HORIZONTAL, length=120, command=self.on_slider_change)
+        self.slider_distance.set(0.0)
+
         self.ent_distance = ttk.Entry(dist_frame, font=("Helvetica", 10), width=8)
-        self.ent_distance.insert(0, "4.0")
         self.ent_distance.pack(side=tk.LEFT)
+        self.ent_distance.delete(0, tk.END)
         self.ent_distance.bind("<KeyRelease>", lambda e: self.on_calculate(live=True))
 
         tk.Label(dist_frame, text="km", bg=CARD_BG, fg=TEXT_MUTED).pack(side=tk.LEFT, padx=5)
-
-        self.slider_distance = ttk.Scale(dist_frame, from_=0.0, to=20.0, orient=tk.HORIZONTAL, length=120, command=self.on_slider_change)
-        self.slider_distance.set(4.0)
         self.slider_distance.pack(side=tk.LEFT, padx=(5, 0))
 
         # Policy Info Notice Box
@@ -664,16 +661,13 @@ class FoodieExpressGUI:
     def reset_order_form(self) -> None:
         """Resets the input form back to defaults and hides the cost breakdown view."""
         self.ent_cust_name.delete(0, tk.END)
-        self.ent_cust_name.insert(0, "")
         self.ent_cust_phone.delete(0, tk.END)
         self.cmb_order_type.current(0)
         self.cmb_menu.current(0)
-        self.spn_qty.set(1)
+        self.spn_qty.delete(0, tk.END)
         self.ent_price.delete(0, tk.END)
-        self.ent_price.insert(0, "500.00")
+        self.slider_distance.set(0.0)
         self.ent_distance.delete(0, tk.END)
-        self.ent_distance.insert(0, "4.0")
-        self.slider_distance.set(4.0)
         self.banner_free_delivery.pack_forget()
         self.is_calculated = False
         self.current_calculated_order = None
